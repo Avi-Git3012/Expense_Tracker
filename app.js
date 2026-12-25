@@ -1,15 +1,43 @@
 const form = document.getElementById("form");
 const list = document.getElementById("list");
+const total = document.getElementById("total");
+
+let expenses = [];
+
+function render() {
+  list.innerHTML = "";
+  let sum = 0;
+
+  expenses.forEach(function (expense) {
+    const li = document.createElement("li");
+    li.textContent = expense.name + " - ₹" + expense.amount + " ";
+
+    const button = document.createElement("button");
+    button.textContent = "Delete";
+    button.addEventListener("click", function () {
+      expenses = expenses.filter(function (e) {
+        return e.id !== expense.id;
+      });
+      render();
+    });
+
+    li.appendChild(button);
+    list.appendChild(li);
+    sum += expense.amount;
+  });
+
+  total.textContent = sum;
+}
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const amount = document.getElementById("amount").value;
+  expenses.push({
+    id: Date.now(),
+    name: document.getElementById("name").value,
+    amount: Number(document.getElementById("amount").value)
+  });
 
-  const li = document.createElement("li");
-  li.textContent = name + " - ₹" + amount;
-  list.appendChild(li);
-
+  render();
   form.reset();
 });
