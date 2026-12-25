@@ -2,9 +2,12 @@ const form = document.getElementById("form");
 const list = document.getElementById("list");
 const total = document.getElementById("total");
 
-let expenses = [];
-
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+function save() {
+  localStorage.setItem("expenses", JSON.stringify(expenses));
+}
 function render() {
+    save();
   list.innerHTML = "";
   let sum = 0;
 
@@ -41,3 +44,4 @@ form.addEventListener("submit", function (event) {
   render();
   form.reset();
 });
+render();
